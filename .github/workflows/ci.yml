@@ -128,7 +128,10 @@ jobs:
         with:
           context: .
           push: true
-          tags: |
+          
+          ghcr.io/commando-hanuman/tr_saitanush_el_batch3:latest
+          ghcr.io/commando-hanuman/tr_saitanush_el_batch3:${ github.sha }|
             ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
+          ghcr.io/commando-hanuman/tr_saitanush_el_batch3:latest
+          ghcr.io/commando-hanuman/tr_saitanush_el_batch3:${ github.sha }
 
