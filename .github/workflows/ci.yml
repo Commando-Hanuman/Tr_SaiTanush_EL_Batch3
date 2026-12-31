@@ -38,6 +38,15 @@ jobs:
       - name: Compile backend and model code
         run: python -m compileall -q app src
 
+      - name: Download Model Artifacts from Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p models
+          gh release download model-v1.0.0 --repo ${{ github.repository }} --pattern 'ticketrouter-model-v1.zip' --dir .
+          unzip -o ticketrouter-model-v1.zip -d models/
+          ls -la models/
+
       - name: Run backend unit tests
         run: python -m pytest -v
 
